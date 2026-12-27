@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Rodeo: an AI Connect demo</title>
+<meta name="description" content="A demo assistant for Rodeo Club, a sports community in Košice. It answers on the visitor's own AI account.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" data-site-key="tpk_MJvSFI1lLVBlOwWGfDcsbYLr" defer></script>
+<script type="module" src="/page.mjs"></script>
+</head>
+<body data-aic-theme="dark">
+<a class="skip" href="#ask">Skip to the chat</a>
+
+<header class="top">
+  <a class="logo" href="#top"><svg viewBox="81 203 1444 1444" role="img" aria-label="Rodeo Club"><circle cx="803" cy="925" r="681" fill="none" stroke="currentColor" stroke-width="82"/><g fill="currentColor" text-anchor="middle" font-weight="700" font-size="452"><text x="803" y="680">R</text><text x="418" y="1080">R</text><text x="803" y="1080">R</text><text x="1178" y="1080">C</text><text x="787" y="1470">C</text></g></svg></a>
+  <nav aria-label="On this page">
+    <a href="#run">Run</a><a href="#padel">Padel</a><a href="#recovery">Recovery</a><a href="#plus">RODEO+</a><a href="#how">How it works</a>
+  </nav>
+  <a class="site" href="https://www.rodeoclub.eu">rodeoclub.eu</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="photo"><img src="/img/run-2000.webp" srcset="/img/run-1000.webp 1000w, /img/run-2000.webp 2000w" sizes="116vw" width="2000" height="1333" fetchpriority="high" alt="Rodeo Run Club running through the old town of Košice"></div>
+    <div class="wrap">
+      <div class="say">
+        <h1><span><b>First time?</b></span> <span><b>Just ask.</b></span></h1>
+        <p>Rodeo is a sports community in Košice: runs, padel and recovery. Ask what your first visit will be like.</p>
+      </div>
+      <div class="chat" id="ask">
+        <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Ask Rodeo" credit
+          intro="What would you like to know before you come?"
+          placeholder="Ask about Rodeo Club"
+          system="You are the assistant of Rodeo Club, a sports community in Košice, Slovakia. Use the tools for every fact about the club and answer only from what they return. If they do not contain the answer, say so and give the contact rodeorunclub@gmail.com. Never invent dates, prices or places. For whether RODEO+ is worth it, ask how many paid events a month and what one costs, then call check_plus_value and say honestly when the free RODEO ID is the better choice. Answer in the visitor's language, informally and in a few short sentences. Add the source link when it helps."
+          suggestions='["I have never run with a group. What happens on Saturday?", "Is RODEO+ worth it for me?", "I have never played padel. Can I come alone?"]'
+          tool-labels='{"get_activity":"Reading about the activity","get_membership":"Reading the memberships","check_plus_value":"Doing the maths","get_next_events":"Checking the programme"}'></aiconnect-chat>
+        <p class="fallback">No answer from the AI? Everything below works without it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="run" id="run">
+    <div class="wrap">
+      <h2>Your first Saturday</h2>
+      <figure><img src="/img/warmup-1200.webp" width="1200" height="800" loading="lazy" alt="Runners warming up outside a café before the run"></figure>
+      <ol>
+        <li>
+          <h3>Meet at KOI at 10:00</h3>
+          <p>Mlynská 10, Košice. Say hello and warm up together. Many people came alone the first time.</p>
+        </li>
+        <li>
+          <h3>Pick a group</h3>
+          <div class="pace">
+            <fieldset>
+              <legend class="sr">Group</legend>
+              <label><input type="radio" name="km" value="3" checked><span>3 km</span></label>
+              <label><input type="radio" name="km" value="5"><span>5 km</span></label>
+            </fieldset>
+            <svg class="track" viewBox="0 0 320 132" aria-hidden="true">
+              <path class="lane" data-km="5" d="M66 6H254A60 60 0 0 1 254 126H66A60 60 0 0 1 66 6Z"/>
+              <path class="lane" data-km="3" d="M66 28H254A38 38 0 0 1 254 104H66A38 38 0 0 1 66 28Z"/>
+              <circle class="runner" r="8"/>
+            </svg>
+            <p aria-live="polite" id="pace">A pace where you can talk the whole way. Nobody is left behind.</p>
+          </div>
+        </li>
+        <li>
+          <h3>Stay for the good part</h3>
+          <p>After the run there is a DJ, drinks and sometimes brunch.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="padel" id="padel">
+    <div class="wrap">
+      <h2>Which court is yours?</h2>
+      <p class="intro">Open Court is two to three hours, three courts and music. You do not need a partner: in Americano you get a new teammate every few minutes.</p>
+      <fieldset class="courts">
+        <legend class="sr">How well do you play?</legend>
+        <label><input type="radio" name="court" value="1" checked><svg class="court" viewBox="0 0 200 100" aria-hidden="true"><rect class="floor" x="1" y="1" width="198" height="98" rx="3"/><path class="lines" d="M30.5 1v98M169.5 1v98M30.5 50h139"/><path class="net" d="M100 -3v106"/><circle class="ball" r="4.5"/></svg><span>I have never played</span></label>
+        <label><input type="radio" name="court" value="2"><svg class="court" viewBox="0 0 200 100" aria-hidden="true"><rect class="floor" x="1" y="1" width="198" height="98" rx="3"/><path class="lines" d="M30.5 1v98M169.5 1v98M30.5 50h139"/><path class="net" d="M100 -3v106"/><circle class="ball" r="4.5"/></svg><span>I can return the ball</span></label>
+        <label><input type="radio" name="court" value="3"><svg class="court" viewBox="0 0 200 100" aria-hidden="true"><rect class="floor" x="1" y="1" width="198" height="98" rx="3"/><path class="lines" d="M30.5 1v98M169.5 1v98M30.5 50h139"/><path class="net" d="M100 -3v106"/><circle class="ball" r="4.5"/></svg><span>I play with confidence</span></label>
+      </fieldset>
+      <div class="verdict" aria-live="polite"><strong id="court">Court 1</strong><p id="court-text">For complete beginners. It starts with the basics.</p></div>
+    </div>
+  </section>
+
+  <section class="recovery" id="recovery">
+    <div class="photo"><img src="/img/recovery-2000.webp" srcset="/img/recovery-1000.webp 1000w, /img/recovery-2000.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="Two members stretching on the street after training"></div>
+    <div class="wrap">
+      <h2>Sore? Good. Come and stretch.</h2>
+      <div class="pair">
+        <p><strong>RODEO Reset</strong> Mobility, stretching and breathing. For everyone, no flexibility needed.</p>
+        <p><strong>Pilates Club</strong> Pilates and yoga, for women only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plus" id="plus">
+    <div class="wrap">
+      <div>
+        <h2>Is RODEO+ worth it?</h2>
+        <p class="intro">Move the sliders. If the free RODEO ID is the better deal, this page will say so.</p>
+        <form id="calc">
+          <label for="events">Paid events a month <output id="events-out" for="events">2</output></label>
+          <input id="events" type="range" min="0" max="10" value="2">
+          <label for="price">Average price of one <output id="price-out" for="price">€10</output></label>
+          <input id="price" type="range" min="0" max="40" value="10">
+          <label for="clothes">RODEO clothing a year <output id="clothes-out" for="clothes">€0</output></label>
+          <input id="clothes" type="range" min="0" max="300" step="10" value="0">
+        </form>
+      </div>
+      <div class="result">
+        <p class="answer" id="answer" aria-live="polite">It is a close call.</p>
+        <p id="why">You would save €80 a year and pay €79 for the yearly plan.</p>
+        <dl>
+          <div><dt>You save on events and clothing</dt><dd id="saved">€80.00</dd></div>
+          <div><dt>After the yearly plan, €79</dt><dd id="yearly">+€1.00</dd></div>
+          <div><dt>After twelve months at €7.99</dt><dd id="monthly">−€15.88</dd></div>
+        </dl>
+        <p class="note">Counts 20% off paid events, every fifth one free and 15% off clothing. Early sign-up and double points are not in the sum. RODEO+ launches in January 2027.</p>
+        <a class="button" href="https://www.rodeoclub.eu/plus">See RODEO+</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div>
+        <h2>Built to look things up, not to guess</h2>
+        <p class="intro">The assistant gets its facts from four read-only tools on an MCP server. These buttons call the same server, with no AI in between.</p>
+        <dl>
+          <div><dt>Who pays for an answer</dt><dd>The visitor's own AI account, or TensorPass's free answers. The club pays nothing per question.</dd></div>
+          <div><dt>What it can read</dt><dd>Public information from rodeoclub.eu. No member data, no bookings.</dd></div>
+          <div><dt>What it says when it does not know</dt><dd>That it does not know, and who to write to.</dd></div>
+        </dl>
+      </div>
+      <div class="console">
+        <div class="tools" role="group" aria-label="Run a tool">
+          <button type="button" data-tool="get_activity" data-args='{"activity":"run"}' aria-pressed="false">What happens on a run?</button>
+          <button type="button" data-tool="get_membership" data-args="{}" aria-pressed="false">What do memberships cost?</button>
+          <button type="button" data-tool="check_plus_value" data-args="" aria-pressed="false">Is RODEO+ worth it?</button>
+          <button type="button" data-tool="get_next_events" data-args="{}" aria-pressed="false">When is the next event?</button>
+        </div>
+        <p class="call" id="call">Choose a question to see the live answer.</p>
+        <pre id="out" tabindex="0" aria-live="polite" aria-label="Tool answer"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">More than a club.</p>
+    <p>A demo by Filip Lazar, built with <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>. It is separate from the live Rodeo Club app, uses public information only and has no access to member data.</p>
+    <p><a href="https://www.rodeoclub.eu">rodeoclub.eu</a> <a href="https://github.com/Lazarmore/rodeo-ai-demo">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
